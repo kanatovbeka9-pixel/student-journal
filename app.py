@@ -13,6 +13,22 @@ def get_db_connection():
     conn.row_factory = sqlite3.Row
     return conn
 
+# === ДОБАВЛЕНО: АВТОМАТИЧЕСКОЕ СОЗДАНИЕ ТАБЛИЦЫ ===
+def init_db():
+    conn = get_db_connection()
+    conn.execute('''
+        CREATE TABLE IF NOT EXISTS students (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL,
+            attendance TEXT NOT NULL
+        )
+    ''')
+    conn.commit()
+    conn.close()
+
+# Запускаем инициализацию базы данных сразу при старте приложения
+init_db()
+# =================================================
 
 # 1. СТРАНИЦА ЛОГИНА
 @app.route('/')

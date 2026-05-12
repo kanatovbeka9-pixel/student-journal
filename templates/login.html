@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход в систему</title>
+    <!-- Подключаем Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Иконки Google -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        /* Дополнительные стили специально для страницы логина */
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .login-card {
+            width: 100%;
+            max-width: 400px;
+            padding: 2rem;
+            border-radius: 20px;
+            background: #ffffff;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+        .login-icon {
+            font-size: 3rem;
+            color: #764ba2;
+            margin-bottom: 1rem;
+        }
+        .btn-login {
+            background: linear-gradient(to right, #667eea, #764ba2);
+            border: none;
+            color: white;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+        .btn-login:hover {
+            transform: scale(1.02);
+            color: white;
+            opacity: 0.9;
+        }
+        .form-control {
+            border-radius: 10px;
+            padding: 12px;
+            border: 1px solid #e1e1e1;
+        }
+        .form-control:focus {
+            box-shadow: 0 0 0 0.25rem rgba(118, 75, 162, 0.1);
+            border-color: #764ba2;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-card text-center">
+    <span class="material-icons login-icon">lock</span>
+    <h2 class="fw-bold mb-4">Авторизация</h2>
+
+    <form action="/login" method="POST">
+        <div class="mb-3 text-start">
+            <label class="form-label small fw-bold text-muted text-uppercase">Логин</label>
+            <div class="input-group">
+                <span class="input-group-text bg-light border-end-0"><span class="material-icons text-muted" style="font-size: 1.2rem;">person</span></span>
+                <input type="text" name="username" class="form-control border-start-0" placeholder="Введите логин" required>
+            </div>
+        </div>
+
+        <div class="mb-4 text-start">
+            <label class="form-label small fw-bold text-muted text-uppercase">Пароль</label>
+            <div class="input-group">
+                <span class="input-group-text bg-light border-end-0"><span class="material-icons text-muted" style="font-size: 1.2rem;">vpn_key</span></span>
+                <input type="password" name="password" class="form-control border-start-0" placeholder="••••••••" required>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-login w-100 mb-3 shadow-sm">Войти в систему</button>
+
+        <p class="text-muted small mb-0">Только для администраторов</p>
+    </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

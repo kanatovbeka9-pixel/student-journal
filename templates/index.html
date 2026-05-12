@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Учет посещаемости</title>
+    <!-- Подключаем Bootstrap 5 для дизайна -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Подключаем иконки Google Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <!-- Подключаем твой файл стилей -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="bg-light">
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+
+            <!-- Верхняя панель: Инфо о пользователе и Выход -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="d-flex align-items-center">
+                    <span class="material-icons text-primary me-2" style="font-size: 2.5rem;">assignment_ind</span>
+                    <h1 class="h2 mb-0">Учет посещаемости</h1>
+                </div>
+                <div class="text-end">
+                    <span class="me-3 text-muted d-none d-sm-inline">Администратор: <strong>{{ session['user'] }}</strong></span>
+                    <a href="{{ url_for('logout') }}" class="btn btn-outline-danger btn-sm shadow-sm d-inline-flex align-items-center">
+                        <span class="material-icons me-1" style="font-size: 18px;">logout</span> Выход
+                    </a>
+                </div>
+            </div>
+
+            <!-- Карточка с формой добавления -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4">
+                    <h5 class="card-title mb-3">Добавить нового студента</h5>
+                    <form action="{{ url_for('add_student') }}" method="POST" class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">ФИО студента</label>
+                            <input type="text" name="name" class="form-control" placeholder="Введите имя..." required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Статус посещения</label>
+                            <select name="status" class="form-select">
+                                <option value="Присутствовал">✅ Присутствовал</option>
+                                <option value="Отсутствовал">❌ Отсутствовал</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2 d-flex align-items-end">
+                            <button type="submit" class="btn btn-primary w-100 shadow-sm">Добавить</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Таблица со списком студентов -->
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="px-4 py-3 text-muted">ID</th>
+                                    <th class="py-3">Имя студента</th>
+                                    <th class="py-3">Статус</th>
+                                    <th class="py-3 text-end px-4">Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for student in students %}
+                                <tr class="align-middle">
+                                    <td class="px-4 text-muted small">#{{ student['id'] }}</td>
+                                    <td class="fw-semibold">{{ student['name'] }}</td>
+                                    <td>
+                                        {% if student['attendance'] == 'Присутствовал' %}
+                                            <span class="badge bg-success-subtle text-success px-3 py-2">Присутствовал</span>
+                                        {% else %}
+                                            <span class="badge bg-danger-subtle text-danger px-3 py-2">Отсутствовал</span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="text-end px-4">
+                                        <!-- Кнопка Изменить -->
+                                        <a href="{{ url_for('edit_page', id=student['id']) }}" class="btn btn-sm btn-outline-secondary border-0 me-1" title="Редактировать">
+                                            <span class="material-icons">edit</span>
+                                        </a>
+                                        <!-- Кнопка Удалить -->
+                                        <a href="{{ url_for('delete_student', id=student['id']) }}" class="btn btn-sm btn-outline-danger border-0"
+                                           onclick="return confirm('Вы действительно хотите удалить эту запись?')" title="Удалить">
+                                            <span class="material-icons">delete</span>
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% else %}
+                                <!-- Сообщение если список пуст -->
+                                <tr>
+                                    <td colspan="4" class="text-center py-5 text-muted">
+                                        <span class="material-icons d-block mb-2" style="font-size: 3rem; opacity: 0.3;">group_off</span>
+                                        Список студентов пока пуст
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

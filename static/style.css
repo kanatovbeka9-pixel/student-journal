@@ -1,0 +1,111 @@
+/* Основные настройки */
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: #f4f7f6; /* Мягкий светлый фон */
+    color: #2d3436;
+    margin: 0;
+    padding: 0;
+}
+
+/* Контейнер приложения */
+.container {
+    max-width: 1000px;
+    margin: 40px auto;
+}
+
+/* Заголовок и верхняя панель */
+h1 {
+    font-weight: 800;
+    color: #2d3436;
+    letter-spacing: -1px;
+}
+
+.material-icons.text-primary {
+    color: #764ba2 !important; /* Цвет как на странице логина для единства стиля */
+}
+
+/* Карточки */
+.card {
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+}
+
+/* Стилизация формы */
+.card-body h5 {
+    font-weight: 700;
+    color: #636e72;
+}
+
+.form-control, .form-select {
+    border: 2px solid #edf2f7;
+    border-radius: 12px;
+    padding: 12px;
+    transition: all 0.2s;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #764ba2;
+    box-shadow: 0 0 0 4px rgba(118, 75, 162, 0.1);
+}
+
+/* Кнопка Добавить */
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    padding: 12px;
+    box-shadow: 0 4px 15px rgba(118, 75, 162, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(118, 75, 162, 0.4);
+    opacity: 0.95;
+}
+
+/* Таблица */
+.table {
+    margin-bottom: 0;
+}
+
+.table thead th {
+    background-color: #f8f9fa;
+    border-top: none;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #b2bec3;
+    padding: 15px 25px;
+}
+
+.table tbody tr td {
+    padding: 18px 25px;
+    border-bottom: 1px solid #f1f3f5;
+}
+
+.table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Стили для статусов */
+.badge {
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.bg-success-subtle { background-color: #e3fcef !important; color: #00b894 !important; }
+.bg-danger-subtle { background-color: #ffeef0 !important; color: #d63031 !important; }
+
+/* Кнопки действий (изменить/удалить) */
+.btn-outline-secondary, .btn-outline-danger {
+    border-radius: 10px;
+    transition: all 0.2s;
+}
+
+.btn-outline-secondary:hover { background-color: #f1f3f5; color: #764ba2; }
